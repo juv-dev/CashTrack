@@ -1,10 +1,10 @@
 # Define los paquetes que forman parte del workspace
 packages:
-  - '.'  # Incluye el directorio raíz como un paquete
+  - '.' # Incluye el directorio raíz como un paquete
   # - 'packages/*'  # Descomenta si tienes paquetes en una carpeta 'packages/'
   # - 'apps/*'      # Descomenta si tienes aplicaciones en una carpeta 'apps/'
 
-# Configuración de pnpm
+  # Configuración de pnpm
 pnpm:
   # Tiempo mínimo (en minutos) que un paquete debe estar publicado
   # antes de ser considerado estable (24 horas = 1440 minutos)
@@ -12,13 +12,27 @@ pnpm:
 
 # Dependencias que deben ser ignoradas al construir el proyecto
 ignoredBuiltDependencies:
-  - esbuild      # Ignora esbuild para evitar conflictos
-  - vue-demi     # Ignora vue-demi (común en paquetes de Vue)
-  - vue          # Añade vue si es necesario
-  - typescript   # Añade typescript si es necesario
+  - esbuild # Ignora esbuild para evitar conflictos
+  - vue-demi # Ignora vue-demi (común en paquetes de Vue)
+  - vue # Añade vue si es necesario
+  - typescript # Añade typescript si es necesario
 
 # Configuración de resolución de dependencias
-node-linker: hoisted  # Similar a shamefully-hoist=true
-prefer-frozen-lockfile: true  # Usa el lockfile si está actualizado
-resolution-mode: highest  # Usa la versión más alta de los paquetes
-strict-peer-dependencies: false  # Permite continuar con advertencias de peer deps
+node-linker: hoisted # Similar a shamefully-hoist=true
+prefer-frozen-lockfile: true # Usa el lockfile si está actualizado
+resolution-mode: highest # Usa la versión más alta de los paquetes
+strict-peer-dependencies: false # Permite continuar con advertencias de peer deps
+
+allowBuilds:
+  esbuild: false
+  vue-demi: false
+
+overrides:
+  "@vue/server-renderer@^3": "3.5.42"
+  "defu@^6": "6.1.5"
+  "nanoid@^3": "3.3.18"
+  "picomatch@^4": "4.0.4"
+  "postcss@^8": "8.5.23"
+  "rollup@^4": "4.59.0"
+  "source-map-js@^1": "1.2.2"
+  "vite@^7": "7.3.7"

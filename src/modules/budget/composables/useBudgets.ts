@@ -2,20 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/vue-query'
 import { computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { BudgetsAPI } from '../services/api'
-
-// Types
-interface BudgetItem {
-  id: string
-  name: string
-  amount: number
-}
-
-interface BudgetTable {
-  id: string
-  name: string
-  description: string
-  items: BudgetItem[]
-}
+import type { BudgetTable, BudgetItem } from '@/shared/types'
 
 // Query keys
 const budgetKeys = {

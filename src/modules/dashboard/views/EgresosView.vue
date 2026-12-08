@@ -64,7 +64,7 @@ const expenseDistributionData = computed(() => {
       ),
       backgroundColor: tables.value.map((_: any, index: number) => {
         const colors = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#8b5cf6', '#ec4899']
-        return colors[index % colors.length]
+        return colors[index % colors.length] ?? '#e5e7eb'
       })
     }]
   }
@@ -126,7 +126,7 @@ const categoryComparisonData = computed(() => {
       ),
       backgroundColor: tables.value.map((_: any, index: number) => {
         const colors = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#8b5cf6', '#ec4899']
-        return colors[index % colors.length]
+        return colors[index % colors.length] ?? '#e5e7eb'
       })
     }]
   }
@@ -349,7 +349,7 @@ const deleteTable = (tableId: string) => {
                 <div>
                   <label class="block text-sm font-medium text-[#111827] mb-1">Nombre</label>
                   <input
-                    v-model="editTableValues[table.id].name"
+                    v-model="editTableValues[table.id]!.name"
                     type="text"
                     class="w-full px-3 py-2 border border-[#e5e7eb] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#009ef7] focus:border-transparent"
                     placeholder="Nombre de la categoría"
@@ -358,7 +358,7 @@ const deleteTable = (tableId: string) => {
                 <div>
                   <label class="block text-sm font-medium text-[#111827] mb-1">Descripción</label>
                   <input
-                    v-model="editTableValues[table.id].description"
+                    v-model="editTableValues[table.id]!.description"
                     type="text"
                     class="w-full px-3 py-2 border border-[#e5e7eb] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#009ef7] focus:border-transparent"
                     placeholder="Descripción"

@@ -112,6 +112,7 @@ export function useDeudas() {
     if (debtIndex === -1) return
     
     const debt = debts.value[debtIndex]
+    if (!debt) return
     debt.status = status
     debt.updatedAt = new Date().toISOString()
     

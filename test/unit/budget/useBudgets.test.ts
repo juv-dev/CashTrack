@@ -3,7 +3,7 @@ import { nextTick } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useBudgets } from '@/modules/budget/composables/useBudgets'
 import { BudgetsAPI } from '@/modules/budget/services/api'
-import { withSetup } from '@mocks/withSetup'
+import { withSetup } from '../../__mocks__/withSetup'
 
 vi.mock('@/modules/budget/services/api', () => ({
   BudgetsAPI: {

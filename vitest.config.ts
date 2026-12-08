@@ -8,8 +8,7 @@ export default defineConfig({
   plugins: [vue()],
   resolve: {
     alias: [
-      { find: /^@\//, replacement: `${dir('./src')}/` },
-      { find: '@mocks', replacement: dir('./test/__mocks__') }
+      { find: /^@\//, replacement: `${dir('./src')}/` }
     ]
   },
   test: {

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { useDeudas } from '@/modules/deudas/composables/useDeudas'
 import { useAuthStore } from '@/stores/auth'
-import { withSetup } from '@mocks/withSetup'
+import { withSetup } from '../../__mocks__/withSetup'
 
 const debtInput = (amount: number, status: 'pending' | 'partial' | 'paid' = 'pending') => ({
   amount,
@@ -78,7 +78,7 @@ describe('useDeudas', () => {
 
     deudas.updateDebtStatus(debt.id, 'partial')
 
-    expect(deudas.debts.value[0].paidInstallments).toBe(0)
+    expect(deudas.debts.value[0]!.paidInstallments).toBe(0)
   })
 
   it('should move a paid debt to the history', () => {

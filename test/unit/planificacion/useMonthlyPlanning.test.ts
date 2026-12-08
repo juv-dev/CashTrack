@@ -3,7 +3,7 @@ import { nextTick } from 'vue'
 import { useMonthlyPlanning } from '@/modules/planificacion/composables/useMonthlyPlanning'
 import { BudgetsAPI } from '@/modules/budget/services/api'
 import { useAuthStore } from '@/stores/auth'
-import { withSetup } from '@mocks/withSetup'
+import { withSetup } from '../../__mocks__/withSetup'
 
 vi.mock('@/modules/budget/services/api', () => ({
   BudgetsAPI: { getTables: vi.fn() }

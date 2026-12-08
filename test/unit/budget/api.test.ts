@@ -63,8 +63,8 @@ describe('BudgetsAPI', () => {
 
     const tables = await run(BudgetsAPI.addItem('u1', 't1', { name: 'Gas', amount: 5 }))
 
-    expect(tables[0].items).toHaveLength(2)
-    expect(tables[0].items[1]).toMatchObject({ name: 'Gas', amount: 5 })
+    expect(tables[0]!.items).toHaveLength(2)
+    expect(tables[0]!.items[1]).toMatchObject({ name: 'Gas', amount: 5 })
     expect(JSON.parse(localStorage.getItem(KEY) as string)[0].items).toHaveLength(2)
   })
 
@@ -82,7 +82,7 @@ describe('BudgetsAPI', () => {
 
     const tables = await run(BudgetsAPI.updateItem('u1', 't1', 'i1', { amount: 99 }))
 
-    expect(tables[0].items[0]).toEqual({ id: 'i1', name: 'Rent', amount: 99 })
+    expect(tables[0]!.items[0]).toEqual({ id: 'i1', name: 'Rent', amount: 99 })
   })
 
   it('should ignore updates for a missing item or table', async () => {
@@ -97,7 +97,7 @@ describe('BudgetsAPI', () => {
 
     const tables = await run(BudgetsAPI.deleteItem('u1', 't1', 'i1'))
 
-    expect(tables[0].items).toEqual([])
+    expect(tables[0]!.items).toEqual([])
   })
 
   it('should ignore item deletion for a missing table', async () => {
@@ -114,8 +114,8 @@ describe('BudgetsAPI', () => {
     )
 
     expect(tables).toHaveLength(3)
-    expect(tables[2]).toMatchObject({ name: 'Three' })
-    expect(tables[2].id).toBeTruthy()
+    expect(tables[2]!).toMatchObject({ name: 'Three' })
+    expect(tables[2]!.id).toBeTruthy()
   })
 
   it('should update a table', async () => {
@@ -123,7 +123,7 @@ describe('BudgetsAPI', () => {
 
     const tables = await run(BudgetsAPI.updateTable('u1', 't2', { name: 'Renamed' }))
 
-    expect(tables[1]).toMatchObject({ id: 't2', name: 'Renamed' })
+    expect(tables[1]!).toMatchObject({ id: 't2', name: 'Renamed' })
   })
 
   it('should ignore updates for a missing table', async () => {

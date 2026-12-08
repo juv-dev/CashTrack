@@ -3,7 +3,7 @@ import { reactive } from 'vue'
 import { useCategoryLogic } from '@/modules/budget/composables/useCategoryLogic'
 import { BudgetsAPI } from '@/modules/budget/services/api'
 import { useAuthStore } from '@/stores/auth'
-import { withSetup } from '@mocks/withSetup'
+import { withSetup } from '../../__mocks__/withSetup'
 
 const route = reactive({ params: { categoryId: 't1' } as Record<string, string> })
 

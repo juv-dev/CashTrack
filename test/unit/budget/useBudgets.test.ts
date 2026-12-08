@@ -82,15 +82,28 @@ describe('useBudgets', () => {
   })
 
   it('should expose a table by id', async () => {
-    const { result } = setup(true)
-    await vi.waitFor(() => expect(result.tables.value).toHaveLength(2))
-
-    const found = result.getTableById('t2')
-    const missing = result.getTableById('nope')
+    const { result } = withSetup(() => {
+      login()
+      const budgets = useBudgets()
+      return {
+        budgets,
+        found: budgets.getTableById('t2'),
+        missing: budgets.getTableById('nope')
+      }
+    })
+    const { found, missing } = result
 
     await vi.waitFor(() => expect(found.data.value).toMatchObject({ id: 't2', name: 'Two' }))
     await vi.waitFor(() => expect(missing.isSuccess.value).toBe(true))
     expect(missing.data.value).toBeNull()
+  })
+
+  it('should not run the single table query for a logged out user', async () => {
+    const { result } = withSetup(() => useBudgets().getTableById('t1'))
+    await nextTick()
+
+    expect(result.fetchStatus.value).toBe('idle')
+    expect(result.data.value).toBeUndefined()
   })
 
   it('should delegate every mutation to the api with the user id and refetch', async () => {

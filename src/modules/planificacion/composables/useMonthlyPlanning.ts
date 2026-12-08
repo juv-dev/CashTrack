@@ -23,7 +23,8 @@ export function useMonthlyPlanning() {
     }
 
     try {
-      salaries.value = JSON.parse(stored)
+      const parsed: unknown = JSON.parse(stored)
+      salaries.value = Array.isArray(parsed) ? parsed : getDefaultSalaries()
     } catch {
       salaries.value = getDefaultSalaries()
     }

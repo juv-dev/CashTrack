@@ -78,6 +78,18 @@ describe('useMonthlyPlanning', () => {
     expect(setup('user').result.totalIncome.value).toBe(5800)
   })
 
+  it('should fall back to default salaries when stored data is not an array', () => {
+    localStorage.setItem('salaries-u1', 'null')
+
+    expect(setup('user').result.totalIncome.value).toBe(5800)
+  })
+
+  it('should keep an empty stored salaries array', () => {
+    localStorage.setItem('salaries-u1', '[]')
+
+    expect(setup('user').result.totalIncome.value).toBe(0)
+  })
+
   it('should reload salaries when another user logs in and reset on logout', async () => {
     const { result, store } = setup()
     localStorage.setItem('salaries-u1', JSON.stringify([{ id: 's', name: 'Solo', amount: 10 }]))

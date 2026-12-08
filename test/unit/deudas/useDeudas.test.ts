@@ -91,6 +91,11 @@ describe('useDeudas', () => {
     expect(deudas.history.value).toHaveLength(1)
     expect(deudas.totalHistoryDebt.value).toBe(100)
     expect(JSON.parse(localStorage.getItem('credit_debts_history_u1') as string)).toHaveLength(1)
+    expect(JSON.parse(localStorage.getItem('credit_debts_u1') as string)).toEqual([])
+
+    deudas.loadDebts()
+
+    expect(deudas.debts.value).toEqual([])
   })
 
   it('should ignore status updates and deletions for unknown debts', () => {

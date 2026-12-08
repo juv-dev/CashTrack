@@ -18,7 +18,7 @@ interface BudgetTable {
 }
 
 // Query keys
-export const budgetKeys = {
+const budgetKeys = {
   all: ['budgets'] as const,
   tables: (userId: string) => [...budgetKeys.all, 'tables', userId] as const,
   table: (userId: string, tableId: string) => [...budgetKeys.tables(userId), tableId] as const,
@@ -28,33 +28,30 @@ export const budgetKeys = {
 export function useBudgets() {
   const authStore = useAuthStore()
   const queryClient = useQueryClient()
+  const userId = () => authStore.user?.id || ''
 
   // Get all tables for current user
   const {
-    data: tables = [],
+    data: tablesData,
     isLoading,
     isError,
     error,
     refetch
   } = useQuery({
-    queryKey: budgetKeys.tables(authStore.user?.id || ''),
-    queryFn: () => BudgetsAPI.getTables(authStore.user?.id || ''),
+    queryKey: budgetKeys.tables(userId()),
+    queryFn: () => BudgetsAPI.getTables(userId()),
     enabled: computed(() => !!authStore.user?.id),
     staleTime: 1000 * 60 * 5, // 5 minutes
   })
 
+  const tables = computed(() => tablesData.value ?? [])
+
   // Get single table by ID
   const getTableById = (tableId: string) => {
     return useQuery({
-      queryKey: budgetKeys.table(authStore.user?.id || '', tableId),
-      queryFn: () => {
-        const allTables = tables.value
-        if (!allTables || !Array.isArray(allTables)) {
-          return null
-        }
-        return allTables.find(table => table.id === tableId) || null
-      },
-      enabled: computed(() => !!authStore.user?.id && !!tables.value && Array.isArray(tables.value) && tables.value.length > 0),
+      queryKey: budgetKeys.table(userId(), tableId),
+      queryFn: () => tables.value.find(table => table.id === tableId) || null,
+      enabled: computed(() => !!authStore.user?.id && tables.value.length > 0),
       staleTime: 1000 * 60 * 5,
     })
   }
@@ -62,10 +59,10 @@ export function useBudgets() {
   // Add table mutation
   const addTableMutation = useMutation({
     mutationFn: (table: Omit<BudgetTable, 'id'>) => 
-      BudgetsAPI.addTable(authStore.user?.id || '', table),
+      BudgetsAPI.addTable(userId(), table),
     onSuccess: () => {
       queryClient.invalidateQueries({ 
-        queryKey: budgetKeys.tables(authStore.user?.id || '') 
+        queryKey: budgetKeys.tables(userId()) 
       })
     },
   })
@@ -73,10 +70,10 @@ export function useBudgets() {
   // Delete table mutation
   const deleteTableMutation = useMutation({
     mutationFn: (tableId: string) => 
-      BudgetsAPI.deleteTable(authStore.user?.id || '', tableId),
+      BudgetsAPI.deleteTable(userId(), tableId),
     onSuccess: () => {
       queryClient.invalidateQueries({ 
-        queryKey: budgetKeys.tables(authStore.user?.id || '') 
+        queryKey: budgetKeys.tables(userId()) 
       })
     },
   })
@@ -84,10 +81,10 @@ export function useBudgets() {
   // Add item mutation
   const addItemMutation = useMutation({
     mutationFn: ({ tableId, item }: { tableId: string; item: Omit<BudgetItem, 'id'> }) =>
-      BudgetsAPI.addItem(authStore.user?.id || '', tableId, item),
+      BudgetsAPI.addItem(userId(), tableId, item),
     onSuccess: () => {
       queryClient.invalidateQueries({ 
-        queryKey: budgetKeys.tables(authStore.user?.id || '') 
+        queryKey: budgetKeys.tables(userId()) 
       })
     },
   })
@@ -102,10 +99,10 @@ export function useBudgets() {
       tableId: string; 
       itemId: string; 
       updates: Partial<BudgetItem> 
-    }) => BudgetsAPI.updateItem(authStore.user?.id || '', tableId, itemId, updates),
+    }) => BudgetsAPI.updateItem(userId(), tableId, itemId, updates),
     onSuccess: () => {
       queryClient.invalidateQueries({ 
-        queryKey: budgetKeys.tables(authStore.user?.id || '') 
+        queryKey: budgetKeys.tables(userId()) 
       })
     },
   })
@@ -113,10 +110,10 @@ export function useBudgets() {
   // Delete item mutation
   const deleteItemMutation = useMutation({
     mutationFn: ({ tableId, itemId }: { tableId: string; itemId: string }) =>
-      BudgetsAPI.deleteItem(authStore.user?.id || '', tableId, itemId),
+      BudgetsAPI.deleteItem(userId(), tableId, itemId),
     onSuccess: () => {
       queryClient.invalidateQueries({ 
-        queryKey: budgetKeys.tables(authStore.user?.id || '') 
+        queryKey: budgetKeys.tables(userId()) 
       })
     },
   })
@@ -129,20 +126,16 @@ export function useBudgets() {
     }: { 
       tableId: string; 
       updates: Partial<BudgetTable> 
-    }) => BudgetsAPI.updateTable(authStore.user?.id || '', tableId, updates),
+    }) => BudgetsAPI.updateTable(userId(), tableId, updates),
     onSuccess: () => {
       queryClient.invalidateQueries({ 
-        queryKey: budgetKeys.tables(authStore.user?.id || '') 
+        queryKey: budgetKeys.tables(userId()) 
       })
     },
   })
 
   // Computed values
   const grandTotal = computed(() => {
-    if (!tables.value || !Array.isArray(tables.value)) {
-      return 0
-    }
-    
     return tables.value.reduce((total, table) => {
       if (!table || !table.items || !Array.isArray(table.items)) {
         return total

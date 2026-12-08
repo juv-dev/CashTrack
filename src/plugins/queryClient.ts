@@ -1,4 +1,4 @@
-import { VueQueryPlugin, QueryClient, hydrate, dehydrate } from '@tanstack/vue-query'
+import { VueQueryPlugin, QueryClient } from '@tanstack/vue-query'
 
 // Create a client
 export const queryClient = new QueryClient({
@@ -32,5 +32,3 @@ export const queryClient = new QueryClient({
 // Plugin for Vue
 export const VueQueryVuePlugin = VueQueryPlugin
 
-// For SSR hydration (if needed later)
-export { hydrate, dehydrate }

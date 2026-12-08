@@ -123,6 +123,7 @@ export function useDeudas() {
     if (status === 'paid') {
       history.value.push(debt)
       debts.value.splice(debtIndex, 1)
+      saveDebts()
       saveHistory()
     } else {
       saveDebts()

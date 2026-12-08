@@ -1,0 +1,20 @@
+{
+  "c487d4cbb6e640a21a4b046d8464ffaf_0": {
+    "author": "juv-dev",
+    "comment": "Seeded demo account of the client-side mock authentication; not a production credential and no backend or external service accepts it",
+    "false_positive": true,
+    "ignored_at": "2026-12-08T00:00:00.000Z"
+  },
+  "c487d4cbb6e640a21a4b046d8464ffaf_1": {
+    "author": "juv-dev",
+    "comment": "Seeded demo account of the client-side mock authentication; not a production credential and no backend or external service accepts it",
+    "false_positive": true,
+    "ignored_at": "2026-12-08T00:00:00.000Z"
+  },
+  "c487d4cbb6e640a21a4b046d8464ffaf_2": {
+    "author": "juv-dev",
+    "comment": "Seeded demo account of the client-side mock authentication; not a production credential and no backend or external service accepts it",
+    "false_positive": true,
+    "ignored_at": "2026-12-08T00:00:00.000Z"
+  }
+}

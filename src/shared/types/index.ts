@@ -31,16 +31,6 @@ export interface BudgetItem {
   date?: string
 }
 
-export interface PlanningData {
-  targetSavings: number
-  emergencyFund: number
-  investmentAmount: number
-  personalExpenses: number
-  creditCardDebt: number
-  totalBudget: number
-  userId: string
-}
-
 export interface CreditCardDebt {
   id: string
   amount: number

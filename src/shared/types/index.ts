@@ -18,9 +18,9 @@ export interface BudgetTable {
   name: string
   description: string
   items: BudgetItem[]
-  createdAt: string
-  updatedAt: string
-  userId: string
+  createdAt?: string
+  updatedAt?: string
+  userId?: string
 }
 
 export interface BudgetItem {

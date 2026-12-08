@@ -68,7 +68,10 @@ export class BudgetsAPI {
     if (table) {
       const itemIndex = table.items.findIndex(item => item.id === itemId)
       if (itemIndex !== -1) {
-        table.items[itemIndex] = { ...table.items[itemIndex], ...updates }
+        const current = table.items[itemIndex]
+        if (current) {
+          table.items[itemIndex] = { ...current, ...updates, id: updates.id ?? current.id }
+        }
         return this.saveTables(userId, tables)
       }
     }
@@ -106,7 +109,10 @@ export class BudgetsAPI {
     const tableIndex = tables.findIndex(t => t.id === tableId)
     
     if (tableIndex !== -1) {
-      tables[tableIndex] = { ...tables[tableIndex], ...updates }
+      const current = tables[tableIndex]
+      if (current) {
+        tables[tableIndex] = { ...current, ...updates, id: updates.id ?? current.id }
+      }
       return this.saveTables(userId, tables)
     }
     

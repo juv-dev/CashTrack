@@ -15,11 +15,11 @@ interface Props {
   data: {
     labels: string[]
     datasets: Array<{
-      label: string
+      label?: string
       data: number[]
       backgroundColor: string[]
-      borderColor: string[]
-      borderWidth: number
+      borderColor?: string[]
+      borderWidth?: number
     }>
   }
   options?: any

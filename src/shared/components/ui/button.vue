@@ -6,7 +6,7 @@ defineOptions({
 })
 
 interface ButtonProps {
-  variant?: 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'light' | 'dark' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'light' | 'dark' | 'ghost' | 'outline'
   size?: 'sm' | 'md' | 'lg'
   disabled?: boolean
   class?: string
@@ -33,7 +33,8 @@ const buttonClass = computed(() => {
     info: 'bg-[#7239ea] text-white hover:bg-[#632dd4] focus:ring-[#f3e8ff] shadow-sm hover:shadow-md',
     light: 'bg-white text-[#374151] hover:bg-[#f9fafb] focus:ring-[#e1f0ff] border border-[#e5e7eb] shadow-sm',
     dark: 'bg-[#1f2937] text-white hover:bg-[#111827] focus:ring-[#374151] shadow-sm hover:shadow-md',
-    ghost: 'text-[#6b7280] hover:text-[#374151] hover:bg-[#f3f4f6] focus:ring-[#e1f0ff]'
+    ghost: 'text-[#6b7280] hover:text-[#374151] hover:bg-[#f3f4f6] focus:ring-[#e1f0ff]',
+    outline: 'bg-transparent text-[#374151] hover:bg-[#f9fafb] focus:ring-[#e1f0ff] border border-[#d1d5db]'
   }
   
   const sizeClasses = {

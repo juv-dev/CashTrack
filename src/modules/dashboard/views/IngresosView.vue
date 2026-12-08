@@ -38,7 +38,7 @@ const salaryDistributionData = computed(() => {
       data: salaries.value.map(salary => salary.amount),
       backgroundColor: salaries.value.map((_, index) => {
         const colors = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899']
-        return colors[index % colors.length]
+        return colors[index % colors.length] ?? '#e5e7eb'
       })
     }]
   }
@@ -98,7 +98,7 @@ const salaryComparisonData = computed(() => {
       data: salaries.value.map(salary => salary.amount),
       backgroundColor: salaries.value.map((_, index) => {
         const colors = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899']
-        return colors[index % colors.length]
+        return colors[index % colors.length] ?? '#e5e7eb'
       })
     }]
   }
@@ -363,7 +363,7 @@ onMounted(() => {
                 <div>
                   <label class="block text-sm font-medium text-[#111827] mb-1">Nombre</label>
                   <input
-                    v-model="editSalaryValues[salary.id].name"
+                    v-model="editSalaryValues[salary.id]!.name"
                     type="text"
                     class="w-full px-3 py-2 border border-[#e5e7eb] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#009ef7] focus:border-transparent"
                     placeholder="Nombre del ingreso"
@@ -372,7 +372,7 @@ onMounted(() => {
                 <div>
                   <label class="block text-sm font-medium text-[#111827] mb-1">Monto</label>
                   <input
-                    v-model="editSalaryValues[salary.id].amount"
+                    v-model="editSalaryValues[salary.id]!.amount"
                     type="number"
                     class="w-full px-3 py-2 border border-[#e5e7eb] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#009ef7] focus:border-transparent"
                     placeholder="0.00"

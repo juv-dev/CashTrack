@@ -18,7 +18,7 @@ interface BudgetTable {
 }
 
 // Query keys
-export const budgetKeys = {
+const budgetKeys = {
   all: ['budgets'] as const,
   tables: (userId: string) => [...budgetKeys.all, 'tables', userId] as const,
   table: (userId: string, tableId: string) => [...budgetKeys.tables(userId), tableId] as const,
@@ -31,7 +31,7 @@ export function useBudgets() {
 
   // Get all tables for current user
   const {
-    data: tables = [],
+    data: tablesData,
     isLoading,
     isError,
     error,
@@ -42,6 +42,8 @@ export function useBudgets() {
     enabled: computed(() => !!authStore.user?.id),
     staleTime: 1000 * 60 * 5, // 5 minutes
   })
+
+  const tables = computed(() => tablesData.value ?? [])
 
   // Get single table by ID
   const getTableById = (tableId: string) => {
